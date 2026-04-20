@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> COSMOS | Gökyüzü ve Uzay Responsive Galeri </title>
+    <link rel="icon" type="image/png" href="image_4cc978.png">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header style="text-align: center; padding: 40px 0; border-bottom: 2px solid rgba(17, 17, 18, 0.1); background-color: rgba(13, 17, 23, 0.8);">
+        <h1 style="font-family: 'Segoe UI', sans-serif; color: s#eee7e7; font-size: 2.5em; margin: 0 20px; font-weight: 600; text-transform: uppercase; letter-spacing: 2px;">
+            COSMOS: Uzaydan Estetik Kesitler
+        </h1>
+        <p style="color: #eee7e7; font-style: italic; margin: 10px 0 0 0; font-size: 1.1em;">Evrenin Derinliklerine Bir Yolculuk</p>
+    </header>
+
+    <div class="gallery-container" id="gallery">
+        </div>
+
+    <div id="modal" class="modal" onclick="closeModalOnBg(event)">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closeModal()">&times;</span>
+            <img id="modalImage" class="modal-image" src="" alt="">
+            <div class="modal-info">
+                <h2 id="modalTitle" class="modal-title"></h2>
+                <p id="modalDescription" class="modal-description"></p>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer" style="text-align: center; padding: 40px; color: #e1e8ef; font-size: 0.9em; border-top: 1px solid #30363d;">
+        <p>&copy; 2026 COSMOS Galeri Projesi | Bilgisayar Mühendisliği Eğitimi Amaçlıdır.</p>
+    </footer>
+
+    <script>
+        // COSMOS Galeri Verileri (Resim ve Açıklama Uyumu Sağlandı)
+        const galleryData = [
+            {
+                title: "Samanyolu",
+                description: "Samanyolu görüntüsü ve Gezegenlerin muhteşem ihtişamı. Milyarlarca yıldızın oluşturduğu bu spiral yapı, evrendeki evimizdir.",
+                image: "https://images.unsplash.com/photo-1464802686167-b939a6910659?w=1200",
+                large: true, // İlk kart büyük (Large) olacak
+                showDescription: true
+            },
+            {
+                title: "Galaksi",
+                description: "Galaksilerin muhteşem görüntüsü. Uzak diyarlardaki yıldız adalarının teleskopik görünümü.",
+                image: "https://images.unsplash.com/photo-1502134249126-9f3755a50d78?w=800"
+            },
+            {
+                title: "Gökyüzü",
+                description: "Gökyüzünün muhteşem görüntüsüne kapılmış bir insan. Yıldızların altında küçüklüğümüzü hissettiğimiz anlar.",
+                image: "https://images.unsplash.com/photo-1444703686981-a3abbc4d4fe3?w=800"
+            },
+            {
+                title: "Dünyamız",
+                description: "Uzaydan bakılan dünyamızın görüntüsü. Atmosferin ince mavi çizgisi ve kıtaların eşsiz uyumu.",
+                image: "https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?w=800"
+            },
+            {
+                title: "Karanlık",
+                description: "Uzaydaki karanlığın dünyadaki etkisi. Işık kirliliğinden uzak, evrenin gerçek yüzü.",
+                image: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=800"
+            },
+            {
+                title: "Mars Keşfi",
+                description: "Kızıl gezegenin tozlu yüzeyi ve insanlığın ikinci adresi olma potansiyeli.",
+                image: "https://images.unsplash.com/photo-1614728894747-a83421e2b9c9?w=800"
+            },
+            {
+                title: "Satürn Halkaları",
+                description: "Buz ve kaya parçalarından oluşan, güneş sisteminin en estetik halka yapısı.",
+                image: "https://images.unsplash.com/photo-1614732414444-096e5f1122d5?w=800"
+            },
+            {
+                title: "Jüpiter Fırtınası",
+                description: "Dev gaz devinin yüzyıllardır süren devasa fırtınaları ve renkli katmanları.",
+                image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSdVNE4HsOjbWKM_jme7dzMiWdI0cesq5bbOg&s?w=800"
+            },
+            {
+                title: "Astronot",
+                description: "Sonsuz boşlukta bir keşif anı. İnsan azminin sınır tanımayan yolculuğu.",
+                image: "https://images.unsplash.com/photo-1446776877081-d282a0f896e2?w=800"
+            },
+            {
+                title: "Nebula",
+                description: "Yıldız tozları ve gaz bulutlarının oluşturduğu kozmik sanat eserleri.",
+                image: "https://images.unsplash.com/photo-1462331940025-496dfbfc7564?w=800"
+            },
+            {
+                title: "Kozmos",
+                description: "Derin karanlık ve ışığın ebedi savaşı. Evrenin en kuytu köşeleri.",
+                image: "https://www.benguturk.com/d/news/84249.jpg?w=800"
+            },
+            {
+                title: "Ay Işığı",
+                description: "Dünyanın sadık uydusunun krater detayları ve geceyi aydınlatan yüzü.",
+                image: "https://st3.depositphotos.com/1642134/16935/i/450/depositphotos_169355532-stock-photo-super-moon-colorful-sky-with.jpg?w=800"
+            },
+    {
+        title: "Kuyruklu Yıldız",
+        description: "Güneş sisteminin derinliklerinden gelen buzlu bir ziyaretçi. Yaklaştıkça ısınan çekirdeğinden yayılan gazlar, milyonlarca kilometrelik muazzam bir kuyruk oluşturur.",
+        image: "https://bilimgenc.tubitak.gov.tr/sites/default/files/styles/bp-770px-custom_user_desktop_1x/public/kuyruklu_1.jpg?itok=NxtBTCl1?w=800"
+    },
+    {
+        title: "Güneş Patlaması",
+        description: "Yıldızımızın yüzeyinde gerçekleşen devasa manyetik patlamalar. Uzaya yayılan yüksek enerjili plazma dalgaları, dünyamızdaki kutup ışıklarının ana kaynağıdır.",
+        image: "https://bilimgenc.tubitak.gov.tr/sites/default/files/styles/bp-770px-custom_user_desktop_1x/public/g%C3%BCne%C5%9F_0.jpg?itok=wKWDCUV_?w=800"
+    },
+    {
+        title: "Yıldızlı Gece",
+        description: "Sonsuz gökyüzünün yeryüzündeki sessiz yansıması. Şehir ışıklarından uzakta, evrenin gerçek ihtişamının çıplak gözle görülebildiği nadir anlar.",
+        image: "https://images.unsplash.com/photo-1475274047050-1d0c0975c63e?w=800"
+    },
+    {
+        title: "Siyah Delik",
+        description: "Işığın bile kaçamadığı, kütleçekiminin sonsuza yaklaştığı olay ufku. Uzay-zamanın büküldüğü ve fizik yasalarının sınırlandığı evrenin en gizemli noktası.",
+        image: "https://images.unsplash.com/photo-1516339901601-2e1b62dc0c45?w=800"
+    },
+    {
+        title: "Plüton",
+        description: "Güneş sisteminin en ucunda yer alan, buz dağları ve nitrojen ovalarıyla kaplı 'kalpli' cüce gezegen. Uzay sondalarının gönderdiği en uzak detaylı manzaralardan biri.",
+        image: "https://i0.wp.com/khosann.com/wp-content/uploads/2015/07/Pluton-hakkinda-7-sasirtici-gercek-1.jpg?fit=600%2C321&ssl=1?w=800"
+    },
+    {
+        title: "Venüs",
+        description: "Kalın sülfürik asit bulutları altına hapsolmuş kavurucu bir dünya. Güneş sisteminin en sıcak gezegeni, parlaklığıyla 'Çoban Yıldızı' olarak da bilinir.",
+        image: "https://upload.wikimedia.org/wikipedia/commons/thumb/8/85/Venus_globe.jpg/330px-Venus_globe.jpg?w=800"
+    },
+    {
+        title: "Andromeda",
+        description: "Samanyolu'nun en büyük komşusu ve gelecekteki çarpışma ortağı. İki trilyon yıldıza ev sahipliği yapan bu devasa galaksi, gökyüzündeki en uzak çıplak göz objesidir.",
+        image: "https://evrenatlasi.com.tr/wp-content/uploads/2021/02/andromeda-galaksisi-fotografi.jpg?w=800"
+    },
+    {
+        title: "Kozmik Toz",
+        description: "Yıldızların ölümüyle yayılan ve yeni dünyaların oluşumu için gerekli olan elementleri taşıyan renkli toz bulutları. Evrenin geri dönüşüm merkezleri.",
+        image: "https://www.newnesil.com/wp-content/uploads/2024/02/bulut-ve-kozmik-tozlar-e1707482528247.webp?w=800"
+    },
+        {
+            title: "Uzay Yürüyüşü",
+            description: "Astronotların Dünya'nın yörüngesinde gerçekleştirdiği serbest hareket anları. Uzayın sessizliğinde, insanın evrenle doğrudan temas kurduğu eşsiz deneyimler.",
+            image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ8lvuvB46e9NVwo4IAaRTgak-88XNqvQF_EA&s?w=800"
+        }
+];
+
+
+
+        // Galeriye kartları dinamik olarak ekle
+        function initGallery() {
+            const gallery = document.getElementById('gallery');
+            gallery.innerHTML = '';
+            
+            galleryData.forEach((item, index) => {
+                const card = document.createElement('div');
+                card.className = 'card' + (item.large ? ' card-large' : '');
+                card.onclick = () => openModal(item);
+                
+                let cardHTML = `
+                    <img class="card-img" src="${item.image}" alt="${item.title}">
+                    <div class="card-content">
+                        <h3 class="card-title">${item.title}</h3>
+                `;
+                
+                if (item.showDescription) {
+                    cardHTML += `<p class="card-text">${item.description}</p>`;
+                }
+                
+                cardHTML += `</div>`;
+                card.innerHTML = cardHTML;
+                gallery.appendChild(card);
+            });
+        }
+
+        // Modal Fonksiyonları
+        function openModal(item) {
+            const modal = document.getElementById('modal');
+            document.getElementById('modalImage').src = item.image;
+            document.getElementById('modalTitle').textContent = item.title;
+            document.getElementById('modalDescription').textContent = item.description;
+            modal.style.display = 'flex';
+            document.body.style.overflow = 'hidden'; 
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('modal');
+            modal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        function closeModalOnBg(event) {
+            if (event.target.id === 'modal') {
+                closeModal();
+            }
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeModal();
+        });
+
+        window.addEventListener('load', initGallery);
+    </script>
+</body>
+</html>
